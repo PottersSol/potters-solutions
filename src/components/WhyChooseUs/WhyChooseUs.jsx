@@ -1,62 +1,94 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code, Shield, Users } from 'lucide-react';
-import SectionTitle from '../ui/SectionTitle';
+import { Code2, CloudCog, BrainCircuit, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import Card from '../ui/Card';
 
 export default function WhyChooseUs() {
-  const strengths = [
+  const navigate = useNavigate();
+
+  const services = [
     {
-      title: "Product Engineering",
-      desc: "Custom front-ends, secure back-ends, and API layers built to scale under peak demand loads.",
-      icon: Code
+      icon: Code2,
+      title: "Digital & Product Engineering",
+      desc: "High-performance software platforms built with modern architectures and enterprise-grade security."
     },
     {
-      title: "Enterprise Delivery",
-      desc: "Rigorous standards, thorough testing, and ISO 27001 compliant lifecycles for total reliability.",
-      icon: Shield
+      icon: CloudCog,
+      title: "Cloud & Platform Engineering",
+      desc: "Secure, scalable, and resilient cloud platforms across multi-cloud environments."
     },
     {
-      title: "Long-Term Partnership",
-      desc: "Ongoing platform iterations, active advisory support, and close alignment with your core team.",
-      icon: Users
+      icon: BrainCircuit,
+      title: "AI & Data Engineering",
+      desc: "AI-driven automation, predictive intelligence, and real-time analytics at enterprise scale."
+    },
+    {
+      icon: ShieldCheck,
+      title: "Managed Engineering Services",
+      desc: "Dedicated engineering teams delivering continuous innovation and operational excellence."
     }
   ];
 
   return (
-    <section className="relative w-full py-[120px] bg-[#FFFFFF] border-t border-[rgba(24,43,140,0.06)]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-20">
+    <section id="what-we-do" className="relative w-full py-24 px-6 sm:px-12 lg:px-24 bg-[#FAF9F6]">
+      <div className="max-w-7xl mx-auto space-y-14">
         
         {/* Section Header */}
-        <SectionTitle 
-          eyebrow="Core Strengths"
-          title="Why Modern Organizations Collaborate With Us"
-          align="center"
-        />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left">
+          <div className="space-y-3 max-w-2xl">
+            <span className="text-xs font-mono tracking-[0.2em] text-[#2457D6] font-bold uppercase block">
+              WHAT WE DO
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#111827] tracking-tight leading-[1.18]">
+              Engineering Excellence for<br className="hidden sm:block" /> Enterprise Outcomes
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-[#536174] font-light max-w-md leading-relaxed lg:pb-1">
+            We combine deep domain expertise with advanced engineering practices to build secure, scalable, and intelligent solutions.
+          </p>
+        </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {strengths.map((item, idx) => {
-            const Icon = item.icon;
+        {/* 4 Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services.map((svc, idx) => {
+            const Icon = svc.icon;
             return (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
+                key={svc.title}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                className="group bg-white border border-[rgba(24,43,140,0.08)] rounded-[16px] p-8 shadow-[0_8px_24px_rgba(24,43,140,0.04)] hover:border-[#2E6BFF] hover:-translate-y-1.5 hover:shadow-[0_8px_24px_rgba(24,43,140,0.1)] transition-all duration-250 flex flex-col items-start space-y-6"
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="h-full"
               >
-                <div className="w-12 h-12 rounded-full bg-[rgba(46,107,255,0.08)] text-[#2E6BFF] flex items-center justify-center group-hover:scale-105 group-hover:rotate-[3deg] transition-transform duration-250">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div className="space-y-3 text-left">
-                  <h3 className="text-[20px] font-bold text-[#111827] tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-[15px] font-light leading-[1.6] text-[#4A5568]">
-                    {item.desc}
-                  </p>
-                </div>
+                <Card
+                  hover={true}
+                  className="bg-white border border-slate-900/[0.07] p-7 flex flex-col justify-between h-full text-left rounded-xl shadow-[0_10px_30px_-6px_rgba(17,24,39,0.04),0_4px_10px_-2px_rgba(17,24,39,0.02)]"
+                >
+                  <div className="space-y-4">
+                    <div className="w-11 h-11 rounded-lg bg-[#2457D6] text-white flex items-center justify-center shadow-sm">
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <h3 className="text-lg font-bold text-[#111827] leading-snug">
+                      {svc.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#536174] font-light leading-relaxed">
+                      {svc.desc}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate('/services')}
+                    className="mt-6 pt-4 border-t border-slate-900/[0.06] flex items-center gap-1.5 text-xs font-bold text-[#2457D6] hover:text-[#1D4ED8] transition-colors"
+                  >
+                    <span>Learn more</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
+                </Card>
               </motion.div>
             );
           })}

@@ -35,7 +35,9 @@ export default function Contact() {
     email: '',
     phone: '',
     projectBrief: '',
-    inquiryType: 'Cloud Innovation'
+    inquiryType: 'Cloud Innovation',
+    otherTechArea: '',
+    connectDate: ''
   });
 
   useEffect(() => {
@@ -50,6 +52,8 @@ export default function Contact() {
 
   const [formErrors, setFormErrors] = useState({});
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleFormChange = (e) => {
     setFormData({
@@ -74,26 +78,85 @@ export default function Contact() {
       errors.phone = "Please enter a valid phone number";
     }
     
+    if (!formData.connectDate) errors.connectDate = "Connect Date is required";
+    
     if (!formData.projectBrief.trim()) errors.projectBrief = "Project Brief is required";
     
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
-      setFormSubmitted(true);
-      setTimeout(() => {
-        setFormData({
-          fullName: '',
-          email: '',
-          phone: '',
-          projectBrief: '',
-          inquiryType: 'Cloud Innovation'
+      setIsSubmitting(true);
+      setSubmitError('');
+
+      try {
+        // Generate a detailed Google Calendar link for the selected date
+        const cleanDate = formData.connectDate.replace(/-/g, '');
+        const nextDate = new Date(formData.connectDate);
+        nextDate.setDate(nextDate.getDate() + 1);
+        const cleanNextDate = nextDate.toISOString().split('T')[0].replace(/-/g, '');
+        
+        const techArea = formData.inquiryType === 'Other' ? formData.otherTechArea : formData.inquiryType;
+        const eventTitle = `Client Meeting: ${formData.fullName}`;
+        const eventDetails = `Client Details:
+Name: ${formData.fullName}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Tech Area: ${techArea}
+
+Project Brief:
+${formData.projectBrief}`;
+
+        const calendarLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${cleanDate}/${cleanNextDate}&details=${encodeURIComponent(eventDetails)}`;
+
+        const payload = {
+          access_key: '50ab9089-9f49-4fef-90b4-277fa62794b1',
+          subject: `New Scoping Inquiry from ${formData.fullName}`,
+          from_name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          "Technical Area": formData.inquiryType === 'Other' ? formData.otherTechArea : formData.inquiryType,
+          "Preferred Connect Date": formData.connectDate,
+          "Project Brief": formData.projectBrief,
+          "Action": calendarLink
+        };
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
         });
-        setFormSubmitted(false);
-      }, 5000);
+
+        const result = await response.json();
+        
+        if (response.status === 200) {
+          setFormSubmitted(true);
+          setFormData({
+            fullName: '',
+            email: '',
+            phone: '',
+            projectBrief: '',
+            inquiryType: 'Cloud Innovation',
+            otherTechArea: '',
+            connectDate: ''
+          });
+          setTimeout(() => {
+            setFormSubmitted(false);
+          }, 5000);
+        } else {
+          setSubmitError(result.message || 'Something went wrong. Please try again.');
+        }
+      } catch (error) {
+        setSubmitError('Failed to send request. Please check your connection.');
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -244,6 +307,19 @@ export default function Contact() {
                     </p>
                   </motion.div>
                 )}
+                {submitError && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    className="p-6 bg-red-50 border border-red-200 rounded text-center space-y-3 mb-8"
+                  >
+                    <h3 className="text-base font-bold text-red-600 font-serif">Submission Failed</h3>
+                    <p className="text-xs text-red-500 font-light leading-relaxed">
+                      {submitError}
+                    </p>
+                  </motion.div>
+                )}
               </AnimatePresence>
 
               {/* Form */}
@@ -301,8 +377,39 @@ export default function Contact() {
                       <option value="AI Platforms">AI &amp; Intelligent Platforms</option>
                       <option value="IT Advisory">IT Strategic Advisory &amp; Audit</option>
                       <option value="GCC Incubation">GCC Incubation (BOT)</option>
+                      <option value="Cybersecurity">Cybersecurity &amp; Risk Management</option>
+                      <option value="Data Engineering">Data Engineering &amp; Analytics</option>
+                      <option value="Other">Other (Please Specify)</option>
                     </select>
+                    <AnimatePresence>
+                      {formData.inquiryType === 'Other' && (
+                        <motion.input
+                          initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                          animate={{ opacity: 1, height: 'auto', marginTop: 8 }}
+                          exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                          type="text"
+                          name="otherTechArea"
+                          placeholder="Type your technical area here..."
+                          value={formData.otherTechArea}
+                          onChange={handleFormChange}
+                          className="bg-transparent border border-slate-200 hover:border-slate-300 focus:border-[#182B8C] focus:outline-none rounded px-4 py-3 text-sm text-[#111827] font-light transition-all overflow-hidden"
+                        />
+                      )}
+                    </AnimatePresence>
                   </div>
+                </div>
+
+                <div className="flex flex-col space-y-2">
+                  <label className="text-xs font-mono text-[#4A5568] tracking-wider uppercase font-semibold">Preferred Connect Date *</label>
+                  <input
+                    type="date"
+                    name="connectDate"
+                    value={formData.connectDate}
+                    onChange={handleFormChange}
+                    min={new Date().toISOString().split('T')[0]}
+                    className="bg-transparent border border-slate-200 hover:border-slate-300 focus:border-[#182B8C] focus:outline-none rounded px-4 py-3 text-sm text-[#111827] font-light transition-all cursor-pointer"
+                  />
+                  {formErrors.connectDate && <span className="text-[10px] text-red-500 font-mono mt-1">{formErrors.connectDate}</span>}
                 </div>
 
                 <div className="flex flex-col space-y-2">
@@ -322,8 +429,9 @@ export default function Contact() {
                   type="submit"
                   className="w-full"
                   icon={ArrowRight}
+                  disabled={isSubmitting}
                 >
-                  Request Scoping Consultation
+                  {isSubmitting ? "Submitting Inquiry..." : "Request Scoping Consultation"}
                 </PrimaryButton>
               </form>
 

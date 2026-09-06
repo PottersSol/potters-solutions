@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, ShieldCheck, Zap, Activity, Cloud, Server, Database, Code2 } from 'lucide-react';
+import { Cpu, ShieldCheck } from 'lucide-react';
 
 export default function HeroIllustration() {
   return (
     <div className="relative w-full max-w-[540px] aspect-[4/3.8] flex items-center justify-center select-none">
       
       {/* Background Soft Glow Radial */}
-      <div className="absolute -inset-4 bg-gradient-to-tr from-[#182B8C]/40 via-[#2E6BFF]/30 to-blue-500/20 rounded-3xl blur-2xl pointer-events-none" />
+      <div className="absolute -inset-4 bg-gradient-to-tr from-[#0A1128]/40 via-[#00E5FF]/30 to-blue-500/20 rounded-3xl blur-2xl pointer-events-none" />
 
       {/* Main Glassmorphic Container Card */}
       <motion.div
@@ -45,7 +45,7 @@ export default function HeroIllustration() {
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             className="absolute top-4 left-4 bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-3 shadow-xl flex items-center gap-3 text-left"
           >
-            <div className="p-2 rounded-lg bg-[#2E6BFF]/20 text-[#2E6BFF]">
+            <div className="p-2 rounded-lg bg-[#00E5FF]/20 text-[#00E5FF]">
               <Cpu className="w-4 h-4" />
             </div>
             <div>
@@ -78,7 +78,7 @@ export default function HeroIllustration() {
 
           <div className="bg-slate-900/80 border border-slate-800/80 p-2.5 rounded-xl text-left">
             <span className="text-[9px] font-mono text-slate-400 uppercase block">Throughput</span>
-            <span className="text-sm font-extrabold text-[#2E6BFF] font-mono">10 Gbps</span>
+            <span className="text-sm font-extrabold text-[#00E5FF] font-mono">10 Gbps</span>
           </div>
 
           <div className="bg-slate-900/80 border border-slate-800/80 p-2.5 rounded-xl text-left">

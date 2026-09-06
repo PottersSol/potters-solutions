@@ -1,4 +1,4 @@
-export const staggerContainer = (staggerChildren = 0.08, delayChildren = 0) => ({
+export const staggerContainer = (staggerChildren = 0.06, delayChildren = 0) => ({
   initial: {},
   animate: {
     transition: {
@@ -8,7 +8,7 @@ export const staggerContainer = (staggerChildren = 0.08, delayChildren = 0) => (
   }
 });
 
-export const staggerInView = (staggerChildren = 0.04, delayChildren = 0) => ({
+export const staggerInView = (staggerChildren = 0.05, delayChildren = 0) => ({
   initial: {},
   whileInView: {
     transition: {

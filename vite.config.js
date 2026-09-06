@@ -8,4 +8,12 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: true
+      }
+    },
+    chunkSizeWarningLimit: 1000
+  }
 })

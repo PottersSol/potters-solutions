@@ -1,43 +1,94 @@
-import { ShoppingBag, Layers3, AlertOctagon } from 'lucide-react';
+import { Layers, AlertOctagon, ShoppingBag } from 'lucide-react';
 
 export const products = [
   {
-    name: 'FOTATO',
-    badge: 'Digital Commerce Platform',
-    desc: 'A next-generation multi-vendor digital commerce ecosystem supporting food delivery, pharmacy, retail marketplace operations, merchant onboarding, logistics, and AI-powered analytics.',
-    features: [
-      'Multi Vendor Marketplace',
-      'Food & Pharmacy',
-      'Merchant Dashboard',
-      'Logistics Management',
-      'AI Analytics'
+    id: 'nova',
+    brand: 'POTTERS',
+    name: 'POTTERS NOVA',
+    title: 'NOVA',
+    subtitle: 'The Intelligent Enterprise Platform',
+    badge: 'AI Enterprise Platform',
+    themeColor: '#2457D6',
+    accentColor: '#3B82F6',
+    desc: 'An AI-native, cloud ERP platform that unifies Finance, HR, CRM, Supply Chain and Operations on a single connected data backbone.',
+    bullets: [
+      '12 Integrated Modules',
+      'AI Embedded by Default',
+      'Real-time Insights',
+      'Multi-entity & Multi-country',
+      'Cloud-native & Secure'
     ],
-    icon: ShoppingBag,
+    features: [
+      'Finance & Accounting',
+      'CRM & Sales Pipelines',
+      'HRMS & People Intelligence',
+      'Supply Chain & Logistics',
+      'Autonomous Operations'
+    ],
+    ctaText: 'Explore NOVA',
+    path: '/products#nova',
+    icon: Layers,
   },
   {
-    name: 'Potters ERP',
-    badge: 'Enterprise Business Platform',
-    desc: 'An all-in-one enterprise operating platform for CRM, HRMS, Finance, Product Management, Project Management, Service Desk, and team collaboration.',
-    features: [
-      'CRM',
-      'HRMS',
-      'Finance',
-      'Project Management',
-      'Service Desk'
-    ],
-    icon: Layers3,
-  },
-  {
-    name: 'India Analytics Error System',
+    id: 'aura',
+    brand: 'POTTERS',
+    name: 'POTTERS AURA AI™',
+    title: 'AURA AI™',
+    subtitle: 'The Intelligent Data Control Layer',
     badge: 'AI Data Intelligence',
-    desc: 'An enterprise AI platform for real-time monitoring, API intelligence, anomaly detection, error tracking, predictive insights, and intelligent business analytics.',
-    features: [
-      'Data Monitoring',
-      'API Intelligence',
-      'Error Detection',
-      'AI Insights',
-      'Predictive Analytics'
+    themeColor: '#059669',
+    accentColor: '#10B981',
+    desc: 'Transform raw, fragmented data into trusted intelligence with AI-powered analytics, anomaly detection and explainable insights.',
+    stackLayers: [
+      { name: 'Ingest', desc: 'APIs, Portals, DBs, CSVs' },
+      { name: 'Normalize', desc: 'Quality, Model, Metadata' },
+      { name: 'Intelligence', desc: 'AI, Correlations, Anomaly' },
+      { name: 'Alert & Act', desc: 'Dashboards, APIs, Workflows' }
     ],
+    pipelineSteps: [
+      { name: 'Observe', icon: 'eye' },
+      { name: 'Understand', icon: 'brain' },
+      { name: 'Correlate', icon: 'git-merge' },
+      { name: 'Predict', icon: 'trending-up' },
+      { name: 'Act', icon: 'zap' }
+    ],
+    features: [
+      'Automated Ingestion & ETL',
+      'Real-time Anomaly Detection',
+      'API Error Correlation',
+      'Explainable Root Cause AI',
+      'Automated Incident Dispatch'
+    ],
+    ctaText: 'Explore AURA AI',
+    path: '/products#aura',
     icon: AlertOctagon,
+  },
+  {
+    id: 'fotato',
+    brand: 'ECOSYSTEM',
+    name: 'FOTATO',
+    title: 'FOTATO',
+    subtitle: 'The Digital Commerce Ecosystem',
+    badge: 'Digital Commerce Platform',
+    themeColor: '#F59E0B',
+    accentColor: '#FBBF24',
+    desc: 'Scalable, multi-vendor digital commerce platforms for food, pharmacy, hyperlocal and marketplace businesses.',
+    bullets: [
+      'Multi-vendor Architecture',
+      'Omnichannel Experience',
+      'Partner & Order Management',
+      'Payments & Logistics',
+      'Analytics & Growth'
+    ],
+    features: [
+      'Multi-Vendor Marketplace',
+      'Food & Pharmacy Quick-Commerce',
+      'Merchant & Rider Onboarding',
+      'Hyperlocal Route Optimization',
+      'Real-time Financial Settlement'
+    ],
+    ctaText: 'Explore FOTATO',
+    path: '/products#fotato',
+    icon: ShoppingBag,
   }
 ];

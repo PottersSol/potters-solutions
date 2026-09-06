@@ -1,72 +1,78 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { trustMetrics } from '../../data/statistics';
+import { Activity, Shield, Server, Cpu, Database } from 'lucide-react';
 import Counter from '../utils/Counter';
 
-function StatCard({ stat, idx }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const Icon = stat.icon;
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty('--x', `${x}px`);
-    e.currentTarget.style.setProperty('--y', `${y}px`);
-
-    const rx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ry = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: rx * 8, y: ry * -8 });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(1000px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
-        transformStyle: "preserve-3d",
-        transition: "transform 150ms ease-out, border-color 200ms, background-color 200ms"
-      }}
-      className="group relative bg-[#182B8C]/60 border border-white/10 rounded p-8 text-center shadow-lg hover:border-white/30 hover:bg-[#182B8C] flex flex-col items-center space-y-5 cursor-pointer overflow-hidden"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(220px_circle_at_var(--x,50%)_var(--y,50%),rgba(255,255,255,0.06),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-      <div className="w-14 h-14 rounded-full bg-white/10 border border-white/15 text-white flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-        <Icon className="w-6 h-6" />
-      </div>
-      <div className="text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-none">
-        <Counter value={stat.value} />
-      </div>
-      <div className="text-[11px] font-mono tracking-widest uppercase text-white/70 font-semibold">
-        {stat.label}
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Statistics() {
-  return (
-    <section className="relative w-full py-24 bg-[#10246F] border-t border-white/10 overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+  const stats = [
+    { value: "150+", label: "Enterprise Projects", desc: "Production-grade platforms deployed worldwide", icon: Cpu },
+    { value: "12+", label: "Industry Verticals", desc: "Mission-critical architectures across sectors", icon: Database },
+    { value: "99.99%", label: "System Availability", desc: "Multi-zone Kubernetes clusters with SRE automation", icon: Server },
+    { value: "24/7", label: "Engineering SRE", desc: "Follow-the-sun continuous support & active telemetry", icon: Shield }
+  ];
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {trustMetrics.map((stat, idx) => (
-            <StatCard key={idx} stat={stat} idx={idx} />
-          ))}
+  return (
+    <section id="statistics-dashboard" className="relative w-full py-20 px-6 sm:px-12 lg:px-24 bg-[#07101F] text-white border-y border-white/10 overflow-hidden">
+      
+      {/* Subtle blueprint grid */}
+      <div className="absolute inset-0 bg-grid-dark pointer-events-none opacity-40" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        
+        {/* Technical Header Bar */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 mb-12 border-b border-white/10 gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#159EBA] animate-pulse" />
+            <span className="text-xs font-mono tracking-widest text-[#159EBA] uppercase font-semibold">
+              SYSTEM TELEMETRY &middot; PERFORMANCE METRICS
+            </span>
+          </div>
+
+          <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
+            <span className="flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-emerald-400" />
+              GLOBAL CLUSTER: LIVE
+            </span>
+            <span className="text-white/20">|</span>
+            <span>AVG LATENCY: 12MS</span>
+          </div>
         </div>
+
+        {/* 4 Metrics Dashboard Compartments */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {stats.map((st, idx) => {
+            const Icon = st.icon;
+            return (
+              <motion.div
+                key={st.label}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="bg-[#0C1628] border border-white/10 rounded-xl p-6 flex flex-col justify-between text-left hover:border-white/20 transition-colors shadow-lg"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-mono uppercase text-slate-400 tracking-wider font-medium">
+                    {st.label}
+                  </span>
+                  <div className="p-1.5 rounded-md bg-white/5 border border-white/10 text-[#93C5FD]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                </div>
+
+                <div className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-white mb-2">
+                  <Counter value={st.value} />
+                </div>
+
+                <p className="text-xs text-slate-400 font-light leading-relaxed pt-3 border-t border-white/10">
+                  {st.desc}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );
 }
-
-

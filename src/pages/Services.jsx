@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu, Briefcase, Layers, ShieldCheck, TrendingUp, Compass, ArrowRight, ChevronRight, Check } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import PrimaryButton from '../components/ui/PrimaryButton';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
+import Technology from '../components/Technology/Technology';
+import DeliveryProcess from '../components/DeliveryProcess/DeliveryProcess';
 
 export default function Services() {
+  const navigate = useNavigate();
   const serviceList = [
     {
       id: "product-engineering",
       title: "Product Engineering",
       icon: Cpu,
       tagline: "High-performance architectures built for zero-downtime operations.",
-      desc: "We design multi-zone cloud architectures, configure secure database networks, and deploy automated Site Reliability Engineering (SRE) templates. We make systems robust under peak stresses.",
+      desc: "We design multi-zone cloud architectures, configure secure database networks, and deploy automated Site Reliability Engineering (SRE) templates. We make systems robust under peak enterprise loads.",
       deliverables: [
         "Kubernetes & RedHat OpenShift cluster configurations.",
         "Automation pipelines (Terraform IaC, Ansible modules).",
@@ -94,70 +98,67 @@ export default function Services() {
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
-
   const activeService = serviceList[activeIndex];
   const ActiveIcon = activeService.icon;
 
   return (
-    <div className="relative w-full min-h-screen bg-white text-[#4A5568] pt-32 pb-24 px-6 sm:px-12 lg:px-24 overflow-hidden">
+    <div className="relative w-full min-h-screen bg-[#FAF9F6] text-[#536174] pt-32 pb-24 overflow-hidden">
       
-      {/* Soft Background Decoration */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#F7F9FC] to-white pointer-events-none" />
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 mb-24">
         
         {/* Page Section Header */}
         <div className="text-left max-w-3xl mb-16 space-y-4">
-          <span className="text-xs font-mono tracking-[0.18em] text-[#2E6BFF] uppercase font-semibold block">
+          <span className="text-xs font-mono tracking-[0.2em] text-[#2457D6] uppercase font-bold block">
             Services Portfolio
           </span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-5xl font-bold font-serif tracking-normal text-[#111827] leading-tight"
+            className="text-4xl sm:text-5xl font-serif font-bold tracking-tight text-[#111827] leading-tight"
           >
-            Product Engineering &amp; Advisory Solutions
+            Product Engineering &amp; Architecture Solutions
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[#4A5568] font-light leading-relaxed text-base sm:text-lg max-w-2xl"
+            className="text-[#536174] font-light leading-relaxed text-base sm:text-lg max-w-2xl"
           >
-            Deep-tier technical capabilities and strategic consultancy mapped to strict operational enterprise standards.
+            Deep technical capabilities, platform modernization, and cloud engineering mapped to rigorous enterprise security standards.
           </motion.p>
         </div>
 
-        {/* Dynamic Multi-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Dynamic Multi-Column Interactive Services Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
           
           {/* Left Navigation Menu */}
-          <div className="lg:col-span-4 flex flex-col space-y-3">
+          <div className="lg:col-span-4 flex flex-col space-y-2.5">
             {serviceList.map((svc, idx) => {
               const SvcIcon = svc.icon;
               const isActive = activeIndex === idx;
               return (
                 <button
                   key={svc.id}
+                  type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`group w-full flex items-center justify-between text-left p-4 sm:p-5 rounded border text-sm font-semibold transition-all duration-200 focus:outline-none ${
+                  className={`group w-full flex items-center justify-between text-left p-4 rounded-xl border text-sm font-semibold transition-all duration-200 focus:outline-none ${
                     isActive
-                      ? "bg-white border-[#182B8C] text-[#182B8C] shadow-sm font-bold"
-                      : "bg-white border-slate-200 text-[#4A5568] hover:text-[#111827] hover:border-slate-300"
+                      ? "bg-white border-[#2457D6] text-[#2457D6] shadow-sm ring-1 ring-[#2457D6]"
+                      : "bg-[#F5F4EF] border-slate-900/[0.07] text-[#536174] hover:text-[#111827] hover:bg-white hover:border-slate-300"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className={`p-2 rounded transition-all duration-250 ${
-                      isActive ? "bg-[#182B8C] text-white" : "bg-[#182B8C]/10 text-[#182B8C]"
+                  <div className="flex items-center gap-3">
+                    <div className={`p-2 rounded-lg transition-all duration-200 ${
+                      isActive ? "bg-[#2457D6] text-white" : "bg-slate-200 text-[#536174]"
                     }`}>
-                      <SvcIcon className="w-4 h-4 transition-transform duration-250" />
+                      <SvcIcon className="w-4 h-4" />
                     </div>
-                    <span className="tracking-wide font-medium">{svc.title}</span>
+                    <span className="tracking-tight font-medium">{svc.title}</span>
                   </div>
 
-                  <ChevronRight className={`w-4 h-4 text-[#4A5568] transition-all duration-200 ${
-                    isActive ? "translate-x-1 text-[#182B8C]" : ""
+                  <ChevronRight className={`w-4 h-4 transition-all duration-200 ${
+                    isActive ? "translate-x-1 text-[#2457D6]" : "text-slate-400"
                   }`} />
                 </button>
               );
@@ -169,44 +170,43 @@ export default function Services() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndex}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.25 }}
                 className="w-full"
               >
-                <Card hoverLift={false} className="w-full sm:p-12 min-h-[500px] flex flex-col justify-between border-slate-200">
-                  <div className="space-y-8 relative z-10">
-                    {/* Category Tagline */}
-                    <Badge>{activeService.tagline}</Badge>
+                <Card hover={false} className="w-full sm:p-10 min-h-[480px] flex flex-col justify-between border-slate-900/[0.07] bg-white shadow-[0_12px_32px_-4px_rgba(17,24,39,0.04),0_4px_12px_-2px_rgba(17,24,39,0.02)]">
+                  <div className="space-y-6 relative z-10 text-left">
+                    <Badge theme="light" variant="brand">{activeService.tagline}</Badge>
 
-                    {/* Header Title with Large Icon */}
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded bg-[#182B8C]/10 text-[#182B8C] flex items-center justify-center transition-all duration-250">
+                    {/* Title with Icon */}
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-12 h-12 rounded-lg bg-[#2457D6]/10 text-[#2457D6] flex items-center justify-center">
                         <ActiveIcon className="w-6 h-6" />
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-bold font-serif tracking-normal text-[#111827]">
+                      <h2 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-[#111827]">
                         {activeService.title}
                       </h2>
                     </div>
 
-                    {/* Core Description */}
-                    <p className="text-base sm:text-lg text-[#4A5568] font-light leading-relaxed max-w-3xl text-left">
+                    {/* Description */}
+                    <p className="text-base text-[#536174] font-light leading-relaxed max-w-3xl">
                       {activeService.desc}
                     </p>
 
                     {/* Scope / Deliverables List */}
-                    <div className="space-y-4 pt-8 border-t border-slate-100 text-left">
+                    <div className="space-y-3.5 pt-6 border-t border-slate-900/[0.06]">
                       <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-[#111827] font-semibold">
-                        Deliverables &amp; Scope
+                        Core Deliverables &amp; Scope
                       </h3>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {activeService.deliverables.map((del, dIdx) => (
                           <li
                             key={dIdx}
-                            className="flex items-start gap-2.5 text-sm text-[#4A5568]"
+                            className="flex items-start gap-2.5 text-sm text-[#536174]"
                           >
-                            <div className="p-0.5 rounded bg-[#182B8C]/10 text-[#182B8C] mt-0.5 border border-[#182B8C]/20">
+                            <div className="p-0.5 rounded-full bg-emerald-100 text-emerald-700 mt-0.5 shrink-0">
                               <Check className="w-3.5 h-3.5" />
                             </div>
                             <span className="leading-relaxed font-light">{del}</span>
@@ -217,22 +217,22 @@ export default function Services() {
                   </div>
 
                   {/* Footer specs tag details */}
-                  <div className="mt-12 pt-6 border-t border-slate-100 relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-left">
+                  <div className="mt-8 pt-6 border-t border-slate-900/[0.06] relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-left">
                     <div className="space-y-1">
-                      <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#4A5568] block">
-                        Technologies &amp; Standards
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#7A8493] block">
+                        Technologies &amp; Frameworks
                       </span>
-                      <span className="text-sm font-semibold text-[#111827] tracking-wide font-sans">
+                      <span className="text-xs sm:text-sm font-semibold text-[#111827] tracking-tight">
                         {activeService.tech}
                       </span>
                     </div>
 
                     <PrimaryButton
-                      onClick={() => window.location.hash = '#/contact'}
-                      className="!h-[44px] px-6 w-full sm:w-auto"
+                      onClick={() => navigate('/contact', { state: { projectType: activeService.title } })}
+                      className="w-full sm:w-auto bg-[#2457D6] hover:bg-[#1D4ED8]"
                       icon={ArrowRight}
                     >
-                      <span className="text-xs font-semibold">Request Integration Scoping</span>
+                      Request Architecture Scoping
                     </PrimaryButton>
                   </div>
                 </Card>
@@ -243,7 +243,32 @@ export default function Services() {
         </div>
 
       </div>
+
+      {/* Embedded Deep Specialized Sections */}
+      <Technology />
+      <DeliveryProcess />
+
+      {/* Services Bottom Action Banner */}
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 mt-20 text-center">
+        <div className="bg-[#F5F4EF] border border-slate-900/[0.07] rounded-2xl p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6 text-left shadow-sm">
+          <div>
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#111827] mb-2">
+              Ready to scope your engineering roadmap?
+            </h3>
+            <p className="text-sm text-[#536174] font-light">
+              Connect directly with our principal architects for a technical consultation.
+            </p>
+          </div>
+          <PrimaryButton
+            onClick={() => navigate('/contact')}
+            className="!h-12 px-8 shrink-0 bg-[#2457D6] hover:bg-[#1D4ED8]"
+            icon={ArrowRight}
+          >
+            Schedule Consultation
+          </PrimaryButton>
+        </div>
+      </div>
+
     </div>
   );
 }
-

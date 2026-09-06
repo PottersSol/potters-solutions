@@ -1,55 +1,62 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code, Sparkles, Cloud, Check } from 'lucide-react';
+import { Code2, BrainCircuit, CloudCog, Check, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import SectionTitle from '../ui/SectionTitle';
+import Card from '../ui/Card';
 
 export default function Capabilities() {
+  const navigate = useNavigate();
   const capabilities = [
     {
       title: "Product Engineering",
-      desc: "Custom API structures, client dashboards, high-throughput systems, and performant web interfaces.",
-      icon: Code,
+      desc: "High-throughput API structures, distributed client dashboards, microservices architecture, and scalable front-end systems.",
+      icon: Code2,
+      tags: ["API Architectures", "Legacy Modernization", "Zero-Downtime Migration", "Sub-Millisecond Tuning"],
       items: [
-        "API Architectures",
-        "Custom Dashboards",
-        "Legacy Migration",
-        "Performance Optimization"
+        "Distributed API Architectures",
+        "Legacy Codebase Modernization",
+        "Zero-Downtime Database Migration",
+        "Sub-Millisecond Performance Tuning"
       ]
     },
     {
-      title: "AI & Intelligence",
-      desc: "Integrated large language models, custom predictive analytics, and automated telemetry databases.",
-      icon: Sparkles,
+      title: "AI & Data Intelligence",
+      desc: "Enterprise large language models, custom predictive analytics, real-time telemetry processing, and automated operational AI pipelines.",
+      icon: BrainCircuit,
+      tags: ["Cognitive Kernels", "Vector Embeddings & RAG", "Automated Workflows", "Real-Time Anomaly Detection"],
       items: [
-        "Cognitive Core Models",
-        "Vector Embeddings",
-        "Process Automation",
-        "Machine Learning"
+        "Cognitive Model Integration",
+        "Vector Embeddings & RAG",
+        "Automated Business Workflows",
+        "Real-Time Anomaly Detection"
       ]
     },
     {
-      title: "Cloud & DevOps",
-      desc: "Scalable cloud-native layouts, container setups, automated build paths, and server configurations.",
-      icon: Cloud,
+      title: "Cloud & DevOps SRE",
+      desc: "Multi-cluster Kubernetes platforms, automated GitOps CI/CD pipelines, cloud cost optimization, and 99.99% availability SLAs.",
+      icon: CloudCog,
+      tags: ["AWS & Azure Multi-Region", "Docker & Kubernetes", "Terraform IaC", "24/7 Automated SRE"],
       items: [
-        "AWS / Azure Cluster",
-        "Docker & Kubernetes",
-        "CI/CD Integration",
-        "Sovereign Hosting"
+        "AWS & Azure Multi-Region Clusters",
+        "Docker & Kubernetes Orchestration",
+        "Terraform Infrastructure as Code",
+        "24/7 SRE & Automated Telemetry"
       ]
     }
   ];
 
   return (
-    <section id="capabilities-section" className="relative w-full py-[120px] bg-[#FFFFFF]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-20">
+    <section id="capabilities-section" className="relative w-full py-24 px-6 sm:px-12 lg:px-24 bg-[#FAF9F6] border-b border-slate-900/[0.07]">
+      <div className="max-w-7xl mx-auto space-y-16">
         
         {/* Section Header */}
         <SectionTitle 
-          eyebrow="Capabilities"
-          title="Built for Enterprise. Designed for Scale."
-          description="We don't simply build software. We become your long-term engineering partner, helping enterprise organizations design, scale, and optimize mission-critical software systems."
+          eyebrow="Core Capabilities"
+          title="Built for Enterprise. Engineered for Scale."
+          description="We become your long-term engineering partner, helping enterprise organizations design, scale, and maintain mission-critical software systems."
           align="center"
+          theme="light"
         />
 
         {/* Capabilities Cards Grid */}
@@ -58,40 +65,55 @@ export default function Capabilities() {
             const Icon = item.icon;
             return (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
-                className="group bg-white border border-[rgba(24,43,140,0.08)] rounded-[16px] p-8 shadow-[0_8px_24px_rgba(24,43,140,0.04)] hover:border-[#2E6BFF] hover:-translate-y-1.5 hover:shadow-[0_8px_24px_rgba(24,43,140,0.1)] transition-all duration-250 flex flex-col items-start"
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                className="h-full"
               >
-                {/* Icon Circle */}
-                <div className="w-12 h-12 rounded-full bg-[rgba(46,107,255,0.08)] text-[#2E6BFF] flex items-center justify-center group-hover:scale-105 group-hover:rotate-[3deg] transition-transform duration-250 mb-6">
-                  <Icon className="w-6 h-6" />
-                </div>
+                <Card 
+                  hover={true}
+                  className="bg-white border border-slate-900/[0.07] p-8 flex flex-col items-start h-full justify-between shadow-[0_12px_32px_-4px_rgba(17,24,39,0.04),0_4px_12px_-2px_rgba(17,24,39,0.02)] hover:border-[#2457D6]/30 transition-all rounded-xl"
+                >
+                  <div className="w-full text-left space-y-5">
+                    {/* Icon */}
+                    <div className="w-12 h-12 rounded-lg bg-[#2457D6]/10 text-[#2457D6] flex items-center justify-center">
+                      <Icon className="w-6 h-6" />
+                    </div>
 
-                {/* Text Block */}
-                <div className="space-y-3 mb-8 text-left">
-                  <h3 className="text-[24px] font-bold text-[#111827] tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-[15px] font-light leading-[1.65] text-[#4A5568]">
-                    {item.desc}
-                  </p>
-                </div>
+                    {/* Title & Desc */}
+                    <div>
+                      <h3 className="text-xl font-bold text-[#111827] tracking-tight mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#536174] font-light leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
 
-                {/* Bullet List */}
-                <ul className="w-full space-y-3 text-left border-t border-[rgba(24,43,140,0.06)] pt-6">
-                  {item.items.map((bullet, bidx) => (
-                    <li key={bidx} className="flex items-center gap-3 text-[14px] text-[#4A5568] font-semibold">
-                      <div className="p-1 rounded-full bg-[rgba(46,107,255,0.06)] text-[#2E6BFF]">
-                        <Check className="w-3.5 h-3.5" />
-                      </div>
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
+                    {/* Checklist */}
+                    <ul className="space-y-2.5 pt-4 border-t border-slate-900/[0.06]">
+                      {item.items.map((bullet, bidx) => (
+                        <li key={bidx} className="flex items-center gap-2.5 text-xs text-[#111827] font-medium">
+                          <div className="p-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">
+                            <Check className="w-3 h-3" />
+                          </div>
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
+                  <button
+                    type="button"
+                    onClick={() => navigate('/services')}
+                    className="mt-6 pt-4 border-t border-slate-900/[0.06] w-full flex items-center justify-between text-xs font-bold text-[#2457D6] hover:text-[#1D4ED8] transition-colors"
+                  >
+                    <span>View Engineering Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
+                </Card>
               </motion.div>
             );
           })}

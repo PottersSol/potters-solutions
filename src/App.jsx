@@ -4,18 +4,22 @@ import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 // Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 // Pages
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Advisory from './pages/Advisory';
 import Products from './pages/Products';
+import Careers from './pages/Careers';
 import Contact from './pages/Contact';
+import Domains from './pages/Domains';
 
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-white text-[#0F172A] flex flex-col selection:bg-[#163035]/20 selection:text-[#163035]">
+      <ScrollToTop />
+      <div className="min-h-screen bg-white text-[#334155] flex flex-col selection:bg-[#2563EB]/20 selection:text-[#2563EB]">
         {/* Navigation Header */}
         <Navbar />
         
@@ -24,8 +28,10 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/domains" element={<Domains />} />
             <Route path="/advisory" element={<Advisory />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>

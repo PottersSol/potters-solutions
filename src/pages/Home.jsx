@@ -2,63 +2,34 @@ import React from 'react';
 import Hero from '../components/Hero/Hero';
 import TrustedBy from '../components/TrustedBy/TrustedBy';
 import WhyChooseUs from '../components/WhyChooseUs/WhyChooseUs';
-import Statistics from '../components/Statistics/Statistics';
-import Capabilities from '../components/Capabilities/Capabilities';
 import Products from '../components/Products/Products';
-import Industries from '../components/Industries/Industries';
-import Technology from '../components/Technology/Technology';
-import SolutionEstimator from '../components/Estimator/SolutionEstimator';
-import DeliveryProcess from '../components/DeliveryProcess/DeliveryProcess';
 import CaseStudies from '../components/CaseStudies/CaseStudies';
-import EngagementModels from '../components/EngagementModels/EngagementModels';
 import GlobalPresence from '../components/GlobalPresence/GlobalPresence';
 import CTA from '../components/CTA/CTA';
 
 export default function Home() {
   return (
-    <div className="w-full bg-[#FFFFFF] text-[#4A5568] flex flex-col selection:bg-[#163035]/20 selection:text-[#163035]">
-      {/* 1. Hero Section (White) */}
+    <div className="w-full bg-[#FAF9F6] text-[#536174] flex flex-col selection:bg-[#2457D6]/20 selection:text-[#2457D6]">
+      {/* 1. Hero (DARK — Neural Video & Editorial Headline) */}
       <Hero />
 
-      {/* 2. Trusted By (#F8FAFC) */}
+      {/* 2. Trust / Credibility (100% Full-Width Brand Marquee + Metrics Cards) */}
       <TrustedBy />
 
-      {/* 3. Core Strengths / Why Choose Us (White) */}
+      {/* 3. What We Do / Core Engineering Pillars (WARM IVORY + WHITE SURFACES) */}
       <WhyChooseUs />
 
-      {/* 4. Statistics (#1E3A8A) */}
-      <Statistics />
-
-      {/* 5. Capabilities (White) */}
-      <Capabilities />
-
-      {/* 6. Products (#F8FAFC) */}
+      {/* 4. Products & Platforms (WARM CREAM #F5F4EF — FOTATO, Potters ERP, Analytics) */}
       <Products />
 
-      {/* 7. Interactive IT Estimator (#0F172A) */}
-      <SolutionEstimator />
-
-      {/* 8. Industries (White) */}
-      <Industries />
-
-      {/* 9. Technologies (#1E3A8A) */}
-      <Technology />
-
-      {/* 10. Process (White) */}
-      <DeliveryProcess />
-
-      {/* 11. Case Studies (#F8FAFC) */}
+      {/* 5. Case Studies & Measurable Outcomes (DARK #0C1628 — Real Proof & Metrics) */}
       <CaseStudies />
 
-      {/* 12. Engagement Models (White) */}
-      <EngagementModels />
-
-      {/* 13. Global Delivery (#1E3A8A) */}
+      {/* 6. Global Delivery Infrastructure (DARK #07101F — Rotating Globe & Regional Hubs HUD) */}
       <GlobalPresence />
 
-      {/* 14. Final CTA (White) */}
+      {/* 7. Final Action CTA (WARM IVORY #FAF9F6 — Conversation Trigger) */}
       <CTA />
     </div>
   );
 }
-

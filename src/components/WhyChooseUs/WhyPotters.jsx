@@ -23,7 +23,7 @@ export default function WhyPotters() {
   ];
 
   return (
-    <section className="relative w-full py-[120px] px-6 sm:px-12 lg:px-24 bg-[#182B8C] border-t border-white/10 overflow-hidden">
+    <section className="relative w-full py-[120px] px-6 sm:px-12 lg:px-24 bg-[#0A1128] border-t border-white/10 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -53,11 +53,11 @@ export default function WhyPotters() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="group flex flex-col items-start text-left hover:-translate-y-1 transition-all duration-250 p-6 rounded bg-[#10246F]/50 border border-white/10"
+                className="group flex flex-col items-start text-left hover:-translate-y-1 transition-all duration-250 p-6 rounded bg-[#060B19]/50 border border-white/10"
               >
                 {/* Circular Outline Icon */}
                 <div className="w-[60px] h-[60px] rounded-full border border-white/20 bg-white/5 group-hover:bg-white/15 flex items-center justify-center text-white transition-colors duration-250 mb-6">
-                  <FeatIcon className="w-6 h-6 text-[#2E6BFF] group-hover:text-white transition-colors duration-250" />
+                  <FeatIcon className="w-6 h-6 text-[#00E5FF] group-hover:text-white transition-colors duration-250" />
                 </div>
 
                 <div className="space-y-3">
