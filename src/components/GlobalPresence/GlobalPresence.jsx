@@ -103,16 +103,6 @@ const OFFICIAL_NODES = [
     ping: '29 ms',
     uptime: '99.99%',
     specs: ['Smart Infrastructure Systems', 'Energy & Petroleum Telemetry', 'Rapid Onsite Scoping']
-  },
-  {
-    id: 'brazil',
-    regionGroup: 'LATAM',
-    name: 'LATAM Delivery Hub',
-    timezone: 'UTC -3 (BRT)',
-    status: 'Active (Operational)',
-    ping: '42 ms',
-    uptime: '99.95%',
-    specs: ['Nearshore Integration', 'DevOps & Infrastructure', 'Cross-Border Telecom']
   }
 ];
 
@@ -120,7 +110,7 @@ export default function GlobalPresence() {
   const [selectedNode, setSelectedNode] = useState(OFFICIAL_NODES[0]);
   const [selectedRegionFilter, setSelectedRegionFilter] = useState('US');
 
-  const regionFilters = ['US', 'EU', 'INDIA', 'APAC', 'ME', 'LATAM'];
+  const regionFilters = ['US', 'EU', 'INDIA', 'APAC', 'ME'];
 
   const handleRegionClick = (region) => {
     setSelectedRegionFilter(region);
