@@ -108,7 +108,6 @@ const OFFICIAL_NODES = [
     id: 'brazil',
     regionGroup: 'LATAM',
     name: 'LATAM Delivery Hub',
-    city: 'São Paulo, Brazil',
     timezone: 'UTC -3 (BRT)',
     status: 'Active (Operational)',
     ping: '42 ms',
@@ -237,10 +236,12 @@ export default function GlobalPresence() {
                 <h3 className="text-2xl font-bold text-white tracking-tight">
                   {selectedNode.name}
                 </h3>
+              {selectedNode.city && (
                 <p className="text-sm text-slate-300 flex items-center gap-1.5 mt-1 font-light">
                   <MapPin className="w-3.5 h-3.5 text-[#93C5FD]" />
                   {selectedNode.city}
                 </p>
+              )}
               </div>
 
               {/* Key Metrics */}
