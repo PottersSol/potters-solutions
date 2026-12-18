@@ -38,6 +38,7 @@ export default function Footer() {
     { label: 'Domain Verticals', path: '/domains' },
     { label: 'Careers', path: '/careers' },
     { label: 'Contact Us', path: '/contact' },
+    { label: 'InvestorList', href: 'https://investorlist.com/' },
   ];
 
   const serviceLinks = [
@@ -135,12 +136,24 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-slate-300 font-light">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <NavLink
-                    to={link.path}
-                    className="hover:text-white transition-colors block focus:outline-none"
-                  >
-                    {link.label}
-                  </NavLink>
+                  {link.href ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${link.label} (opens in new tab)`}
+                      className="hover:text-white transition-colors block focus:outline-none"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <NavLink
+                      to={link.path}
+                      className="hover:text-white transition-colors block focus:outline-none"
+                    >
+                      {link.label}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>
